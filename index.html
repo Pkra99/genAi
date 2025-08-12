@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom JavaScript Tokenizer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="tokenizer.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            border: 1px solid #e5e7eb;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            font-weight: 500;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .btn-primary {
+            background-color: #000000;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #1d1d1e;
+        }
+        .output-box {
+            background-color: #f9fafb;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+            border: 1px solid #e5e7eb;
+            min-height: 50px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-gray-900">Tokenizer</h1>
+            <p class="mt-2 text-lg text-gray-600">Train a tokenizer on your text, then encode and decode messages.</p>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Training and Vocabulary Section -->
+            <div class="card">
+                <h2 class="text-2xl font-semibold mb-4 text-gray-800 border-b pb-2">1. Train Tokenizer</h2>
+                <p class="mb-4 text-gray-600">Enter some text below to build the vocabulary. The tokenizer will learn unique words from this text.</p>
+                <textarea id="train-text" class="w-full h-48 p-3 border rounded-md bg-gray-50 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter training text here..."></textarea>
+                <button id="train-btn" class="btn btn-primary mt-4 w-full">Train Tokenizer</button>
+                
+                <div id="vocab-section" class="mt-6 hidden">
+                    <h3 class="text-xl font-semibold text-gray-800">Generated Vocabulary</h3>
+                    <p class="text-sm text-gray-500 mb-2">Mapping of tokens to integer IDs.</p>
+                    <div id="vocab-display" class="output-box h-64 overflow-y-auto"></div>
+                </div>
+            </div>
+
+            <!-- Encoding and Decoding Section -->
+            <div id="interactive-section" class="card opacity-50 pointer-events-none">
+                <!-- Encoding -->
+                <div>
+                    <h2 class="text-2xl font-semibold mb-4 text-gray-800 border-b pb-2">2. Encode Text</h2>
+                    <p class="mb-4 text-gray-600">Enter a new sentence. The tokenizer will convert it into a sequence of numbers based on the learned vocabulary.</p>
+                    <input type="text" id="encode-input" class="w-full p-3 border rounded-md bg-gray-50 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter text to encode...">
+                    <button id="encode-btn" class="btn btn-primary mt-4 w-full">Encode</button>
+                    <div class="mt-4">
+                        <h4 class="font-semibold text-gray-700">Encoded Output:</h4>
+                        <div id="encode-output" class="output-box"></div>
+                    </div>
+                </div>
+
+                <!-- Decoding -->
+                <div class="mt-8">
+                    <h2 class="text-2xl font-semibold mb-4 text-gray-800 border-b pb-2">3. Decode Sequence</h2>
+                    <p class="mb-4 text-gray-600">Enter a comma-separated sequence of numbers. The tokenizer will convert it back to text.</p>
+                    <input type="text" id="decode-input" class="w-full p-3 border rounded-md bg-gray-50 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500" placeholder="Enter sequence to decode, e.g., 4, 5, 6">
+                    <button id="decode-btn" class="btn btn-primary mt-4 w-full">Decode</button>
+                    <div class="mt-4">
+                        <h4 class="font-semibold text-gray-700">Decoded Output:</h4>
+                        <div id="decode-output" class="output-box"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
