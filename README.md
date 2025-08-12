@@ -3,6 +3,7 @@
 This app demonstrates a JavaScript tokenizer to train a vocabulary from text and then perform encoding (text-to-integers) and decoding (integers-to-text).
 
 ---
+![Project Demo Image](./assets/demo.png)
 
 ## Features
 
