@@ -7,7 +7,7 @@ This app demonstrates a JavaScript tokenizer to train a vocabulary from text and
 
 ## How to test this
 
-- simply open live server
+- simply open live server or if you are lazy [Click this](https://pkra99.github.io/genAi/)
 
 ## Features
 
