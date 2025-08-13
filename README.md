@@ -5,6 +5,10 @@ This app demonstrates a JavaScript tokenizer to train a vocabulary from text and
 ---
 ![Project Demo Image](./assets/demo.png)
 
+## How to test this
+
+- simply open live server
+
 ## Features
 
 -   **Dynamic Vocabulary Training**: Learn a vocabulary from any provided text.
@@ -27,7 +31,8 @@ The process is a simple three-step flow:
 
 ## Code Overview
 
-The core logic is in the `CustomTokenizer` class within the HTML file.
+The core logic is in the `CustomTokenizer` class within the tokenizer.js file.
+Simple html and javascript no library or framework needed.
 
 ### Key Methods:
 
